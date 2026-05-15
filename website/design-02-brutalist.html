@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Ajaia — AI Capability, Engineered.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#001d6b;--bg-2:#000f3a;--surface:#0a2d8c;--surface-2:#001448;
+    --pale:#e1eeff;--pale-2:#cfe1f9;--accent:#97c2f8;
+    --text:#ffffff;--text-ink:#000000;--mute:#a8bce0;
+    --border:#1a3a8c;
+    --shadow-mid:rgba(0,0,0,.25) 3px 2px 7px 5px;
+    --shadow-high:rgba(0,0,0,.6) 0px 4px 20px 0px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--bg);color:var(--text);font-family:'Poppins',sans-serif;-webkit-font-smoothing:antialiased;letter-spacing:-.32px}
+  a{color:inherit;text-decoration:none}
+  h1,h2,h3,h4,h5,h6{font-family:'Montserrat',sans-serif;font-weight:600}
+  .container{max-width:1400px;margin:0 auto;padding:0 40px}
+
+  nav{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px solid var(--accent)}
+  nav .row{display:flex;align-items:center;justify-content:space-between;height:80px}
+  .logo{font-family:'Montserrat',sans-serif;font-size:24px;font-weight:600;letter-spacing:-1px;display:flex;align-items:center;gap:12px}
+  .logo b{display:inline-block;width:16px;height:16px;background:var(--accent);border-radius:13px}
+  .nav-links{display:flex;gap:32px;font-size:14px;color:var(--mute);font-weight:400}
+  .nav-links a{padding:6px 0}
+  .nav-links a:hover{color:var(--accent)}
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:16px 26px;background:var(--accent);color:var(--text-ink);font-family:'Montserrat',sans-serif;font-weight:600;font-size:14px;border-radius:13px;transition:all .2s;letter-spacing:-.2px}
+  .btn:hover{background:var(--pale);transform:translateY(-2px);box-shadow:0 10px 30px rgba(151,194,248,.4)}
+  .btn.ghost{background:transparent;color:var(--text);border:1px solid var(--accent)}
+  .btn.ghost:hover{background:var(--accent);color:var(--text-ink)}
+
+  .hero{padding:64px 0 0;position:relative;border-bottom:1px solid var(--border);overflow:hidden}
+  .hero::after{content:"";position:absolute;top:0;right:-300px;width:800px;height:800px;background:radial-gradient(circle,rgba(151,194,248,.15),transparent 60%);pointer-events:none;border-radius:50%}
+  .stamp{font-family:'Poppins',sans-serif;font-size:12px;text-transform:uppercase;letter-spacing:.14em;color:var(--mute);display:flex;gap:20px;margin-bottom:56px;font-weight:400;flex-wrap:wrap}
+  .stamp b{color:var(--accent);font-weight:500}
+  h1.massive{font-family:'Montserrat',sans-serif;font-size:clamp(72px,12vw,200px);line-height:.92;letter-spacing:-6px;font-weight:600;position:relative}
+  h1.massive .accent{color:var(--accent)}
+  h1.massive .outline{-webkit-text-stroke:2px var(--accent);color:transparent}
+  .hero-bottom{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:20px;margin-top:80px;margin-bottom:40px}
+  .hero-bottom > div{padding:32px;background:var(--surface-2);border:1px solid var(--border);border-radius:20px;transition:all .25s}
+  .hero-bottom > div:hover{border-color:var(--accent)}
+  .hero-bottom p{font-size:17px;line-height:1.55;color:var(--pale-2);max-width:38ch;font-weight:300}
+  .hero-bottom .label{font-family:'Poppins',sans-serif;font-size:11px;text-transform:uppercase;letter-spacing:.14em;color:var(--accent);margin-bottom:18px;font-weight:500}
+  .hero-bottom .num{font-family:'Montserrat',sans-serif;font-size:90px;font-weight:600;letter-spacing:-3.3px;line-height:1;color:var(--text)}
+  .hero-bottom .num em{font-style:normal;color:var(--accent)}
+  .hero-actions{display:flex;flex-direction:column;gap:12px;justify-content:center}
+  .hero-actions .btn{justify-content:center}
+
+  section{border-bottom:1px solid var(--border)}
+  .pad{padding:100px 0}
+  .sec-head{display:grid;grid-template-columns:repeat(12,1fr);gap:20px;margin-bottom:60px;align-items:end}
+  .sec-head .num{grid-column:1/2;font-family:'Poppins',sans-serif;font-size:13px;color:var(--accent);font-weight:500;letter-spacing:.14em}
+  .sec-head h2{grid-column:2/9;font-family:'Montserrat',sans-serif;font-size:clamp(48px,6.5vw,90px);font-weight:600;letter-spacing:-3.3px;line-height:.98}
+  .sec-head h2 em{color:var(--accent);font-style:normal}
+  .sec-head p{grid-column:9/13;font-size:16px;line-height:1.6;color:var(--mute);font-weight:300;align-self:end}
+
+  .pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+  .p-block{padding:36px;background:var(--surface-2);border:1px solid var(--border);border-radius:20px;min-height:340px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;transition:all .3s;cursor:pointer}
+  .p-block:hover{border-color:var(--accent);transform:translateY(-4px);box-shadow:var(--shadow-mid)}
+  .p-block:nth-child(2){background:var(--surface)}
+  .p-block:nth-child(4){background:var(--accent);color:var(--text-ink)}
+  .p-block:nth-child(4) .num{color:var(--text-ink);opacity:.6}
+  .p-block:nth-child(4) p{color:var(--text-ink);opacity:.7}
+  .p-block:nth-child(4) .sigil{color:var(--text-ink)}
+  .p-block .num{font-family:'Poppins',sans-serif;font-size:13px;color:var(--accent);letter-spacing:.12em;font-weight:500;text-transform:uppercase}
+  .p-block h3{font-family:'Montserrat',sans-serif;font-size:32px;font-weight:600;letter-spacing:-1.5px;line-height:1.05}
+  .p-block h3 em{color:var(--accent);font-style:normal}
+  .p-block p{font-size:15px;font-weight:300;line-height:1.5;margin-top:8px}
+  .p-block .sigil{font-size:72px;line-height:1;color:var(--accent);font-weight:600}
+
+  .svc-stack{display:flex;flex-direction:column;gap:14px}
+  .svc-row{display:grid;grid-template-columns:80px 1fr 1.6fr 80px;gap:24px;padding:36px;background:var(--surface-2);border:1px solid var(--border);border-radius:20px;align-items:start;cursor:pointer;transition:all .25s}
+  .svc-row:hover{background:var(--surface);border-color:var(--accent)}
+  .svc-row:hover .arrow{color:var(--accent);transform:translate(8px,-4px)}
+  .svc-row .num{font-family:'Poppins',sans-serif;font-size:13px;font-weight:500;color:var(--accent);letter-spacing:.14em}
+  .svc-row h4{font-family:'Montserrat',sans-serif;font-size:30px;font-weight:600;letter-spacing:-1.2px;line-height:1}
+  .svc-row ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px 24px;font-family:'Poppins',sans-serif;font-size:14px;color:var(--pale-2);font-weight:300}
+  .svc-row li:before{content:"→ ";color:var(--accent)}
+  .svc-row .arrow{font-size:42px;text-align:right;line-height:.8;color:var(--mute);transition:all .25s}
+
+  .who-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+  .indu-card{padding:40px 28px;background:var(--surface-2);border:1px solid var(--border);border-radius:20px;min-height:200px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;transition:all .25s}
+  .indu-card:hover{background:var(--accent);color:var(--text-ink);transform:translateY(-4px);box-shadow:var(--shadow-mid)}
+  .indu-card:hover .num{color:var(--text-ink);opacity:.6}
+  .indu-card .num{font-family:'Poppins',sans-serif;font-size:11px;color:var(--accent);letter-spacing:.12em;font-weight:500;text-transform:uppercase}
+  .indu-card h4{font-family:'Montserrat',sans-serif;font-size:28px;font-weight:600;letter-spacing:-1.2px;line-height:1.05}
+  .partner-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+  .partner-row .tag{padding:14px 22px;background:var(--surface-2);border:1px solid var(--border);border-radius:13px;font-family:'Poppins',sans-serif;font-size:13px;font-weight:400;color:var(--pale-2);text-transform:none;transition:all .25s}
+  .partner-row .tag:hover{background:var(--accent);color:var(--text-ink);border-color:var(--accent)}
+
+  .prod-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:20px}
+  .prod{padding:36px;background:var(--surface-2);border:1px solid var(--border);border-radius:20px;position:relative;min-height:260px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;transition:all .25s}
+  .prod:hover{border-color:var(--accent);transform:translateY(-4px);box-shadow:var(--shadow-mid)}
+  .prod:nth-child(1){grid-column:1/8;background:linear-gradient(135deg,var(--surface),var(--surface-2))}
+  .prod:nth-child(2){grid-column:8/13;background:var(--accent);color:var(--text-ink)}
+  .prod:nth-child(2) .label{color:var(--text-ink);opacity:.65}
+  .prod:nth-child(2) p{color:var(--text-ink);opacity:.75}
+  .prod:nth-child(3){grid-column:1/5}
+  .prod:nth-child(4){grid-column:5/9}
+  .prod:nth-child(5){grid-column:9/13}
+  .prod .label{font-family:'Poppins',sans-serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:500}
+  .prod h5{font-family:'Montserrat',sans-serif;font-size:28px;font-weight:600;letter-spacing:-1.2px;line-height:1.05}
+  .prod p{font-size:14px;font-weight:300;margin-top:10px;line-height:1.45;color:var(--mute)}
+
+  .faq-wrap{max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+  details{padding:28px 32px;background:var(--surface-2);border:1px solid var(--border);border-radius:20px;cursor:pointer;transition:all .2s}
+  details:hover{border-color:var(--accent)}
+  details[open]{border-color:var(--accent);background:var(--surface)}
+  details summary{font-family:'Montserrat',sans-serif;font-size:22px;font-weight:600;letter-spacing:-.66px;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:24px;line-height:1.2}
+  details summary::-webkit-details-marker{display:none}
+  details summary::after{content:"+";font-size:30px;color:var(--accent);font-weight:300;line-height:.8;transition:transform .25s}
+  details[open] summary::after{transform:rotate(45deg)}
+  details p{margin-top:18px;font-size:15.5px;line-height:1.65;max-width:72ch;color:var(--mute);font-weight:300}
+
+  .cta{background:linear-gradient(135deg,var(--bg-2),var(--bg));color:var(--text);padding:140px 0;position:relative;overflow:hidden}
+  .cta::before{content:"";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:1200px;height:1200px;background:radial-gradient(circle,rgba(151,194,248,.12),transparent 60%);pointer-events:none}
+  .cta h2{font-family:'Montserrat',sans-serif;font-size:clamp(64px,11vw,180px);font-weight:600;letter-spacing:-6px;line-height:.92;position:relative}
+  .cta h2 em{color:var(--accent);font-style:normal}
+  .cta .row{display:grid;grid-template-columns:1fr auto;gap:48px;align-items:end;margin-top:60px;padding-top:40px;border-top:1px solid var(--border);position:relative}
+  .cta p{font-size:18px;font-weight:300;max-width:50ch;line-height:1.55;color:var(--mute)}
+  .cta .btn{padding:20px 32px;font-size:16px}
+
+  footer{background:var(--bg-2);color:var(--mute);padding:80px 0 40px;border-top:1px solid var(--border)}
+  .foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px}
+  .foot-brand h5{font-family:'Montserrat',sans-serif;font-size:64px;font-weight:600;letter-spacing:-3px;line-height:.95;color:var(--text)}
+  .foot-brand p{margin-top:18px;font-size:14px;max-width:36ch;line-height:1.55;color:var(--mute);font-weight:300}
+  footer h6{font-family:'Poppins',sans-serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:16px;color:var(--accent);font-weight:500}
+  footer ul{list-style:none;display:flex;flex-direction:column;gap:10px;font-size:14px;font-weight:300;color:var(--pale-2)}
+  footer ul li:hover{color:var(--accent)}
+  .foot-bot{margin-top:60px;padding-top:28px;border-top:1px solid var(--border);display:flex;justify-content:space-between;font-size:12px;color:var(--mute);flex-wrap:wrap;gap:8px}
+
+  @media(max-width:900px){
+    .pillars,.who-grid,.prod-grid,.hero-bottom,.foot-grid,.sec-head{grid-template-columns:1fr}
+    .prod{grid-column:1/-1!important}
+    .svc-row{grid-template-columns:1fr;gap:16px}
+    .svc-row ul{grid-template-columns:1fr}
+    .nav-links{display:none}
+    .cta .row{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="container row">
+    <div class="logo"><b></b>Ajaia</div>
+    <div class="nav-links">
+      <a href="#services">Services</a><a href="#serve">Who We Serve</a><a>Insights</a><a>About</a><a href="#products">Products</a>
+    </div>
+    <a href="#cta" class="btn">Let's Connect →</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="container">
+    <div class="stamp" style="padding-top:32px">
+      <span><b>FILE</b> · 2026 · NYC</span>
+      <span><b>SECTOR</b> · ENTERPRISE AI</span>
+      <span><b>STATUS</b> · ACCEPTING ENGAGEMENTS</span>
+    </div>
+    <h1 class="massive">
+      Turning AI<br>
+      <span class="outline">curiosity</span><br>
+      into AI <span class="accent">capability.</span>
+    </h1>
+  </div>
+  <div class="container">
+    <div class="hero-bottom">
+      <div>
+        <div class="label">What Ajaia is</div>
+        <p>Ajaia is an enterprise AI consulting and implementation firm helping organizations define AI strategy, train their workforce, optimize critical workflows, and deploy secure, scalable AI systems.</p>
+      </div>
+      <div>
+        <div class="label">Track record</div>
+        <div class="num">M<em>+</em></div>
+        <p style="margin-top:12px;font-size:13px">Lives impacted · Annual savings generated · AI employees built</p>
+      </div>
+      <div class="hero-actions">
+        <a href="#cta" class="btn">Book a Call →</a>
+        <a href="#services" class="btn ghost">See Services</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="pad" id="services">
+  <div class="container">
+    <div class="sec-head">
+      <div class="num">/01</div>
+      <h2>Four pillars.<br><em>One outcome.</em></h2>
+      <p>The Ajaia AI Transformation Model. A complete arc — not four disconnected projects.</p>
+    </div>
+    <div class="pillars">
+      <div class="p-block">
+        <div><span class="num">PILLAR 01</span><div class="sigil" style="margin-top:14px">◇</div></div>
+        <div><h3>AI<br>Strategy</h3><p>The fundamental foundation.</p></div>
+      </div>
+      <div class="p-block">
+        <div><span class="num">PILLAR 02</span><div class="sigil" style="margin-top:14px">◎</div></div>
+        <div><h3>Workforce<br>Enablement</h3><p>Ensures your people are ready.</p></div>
+      </div>
+      <div class="p-block">
+        <div><span class="num">PILLAR 03</span><div class="sigil" style="margin-top:14px">◐</div></div>
+        <div><h3>Process<br>Optimization</h3><p>Ensures your workflows scale.</p></div>
+      </div>
+      <div class="p-block">
+        <div><span class="num">PILLAR 04</span><div class="sigil" style="margin-top:14px">◍</div></div>
+        <div><h3>Custom AI<br>Development</h3><p>Bridges any remaining gaps.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pad">
+  <div class="container">
+    <div class="sec-head">
+      <div class="num">/02</div>
+      <h2>Strategy meets<br><em>shipped systems.</em></h2>
+      <p>Six service tracks. Pick one, pick all six.</p>
+    </div>
+    <div class="svc-stack">
+      <div class="svc-row">
+        <span class="num">01</span>
+        <h4>AI Strategy<br>&amp; Advisory</h4>
+        <ul><li>AI opportunity mapping</li><li>Workflow + data readiness assessments</li><li>AI investment roadmap (ROAI)</li><li>Automation &amp; workforce strategy</li><li>Fractional AI Officer (FAIO)</li></ul>
+        <span class="arrow">→</span>
+      </div>
+      <div class="svc-row">
+        <span class="num">02</span>
+        <h4>AI Engineering<br>&amp; Automation</h4>
+        <ul><li>AI agents &amp; automated workflows</li><li>Cross-system AI layer integration</li><li>Robotic process automation</li><li>Multi-department workflow automation</li><li>AI-powered reporting dashboards</li></ul>
+        <span class="arrow">→</span>
+      </div>
+      <div class="svc-row">
+        <span class="num">03</span>
+        <h4>AI Training<br>&amp; Enablement</h4>
+        <ul><li>AI Leadership Training</li><li>Departmental AI Workshops</li><li>AI Coaching &amp; Mentoring</li><li>Prompt Engineering Programs</li><li>On-Demand AI Upskilling Pathways</li></ul>
+        <span class="arrow">→</span>
+      </div>
+      <div class="svc-row">
+        <span class="num">04</span>
+        <h4>Custom AI<br>Development</h4>
+        <ul><li>Custom AI Applications &amp; Internal Tools</li><li>Multi-Model AI Orchestration (GPT, Gemini, Claude, Llama)</li><li>Intelligent Document Processing Systems</li><li>Secure Cloud and VPC Deployments</li><li>Model Embeddings and RAG Architectures</li></ul>
+        <span class="arrow">→</span>
+      </div>
+      <div class="svc-row">
+        <span class="num">05</span>
+        <h4>AI Agents &amp;<br>Workflow Automation</h4>
+        <ul><li>AI Agents for Operations, Finance, HR, Support, Revenue</li><li>Multi-step Workflow Automation across existing tools</li><li>Cross-system Integrations (CRM, ERP, ATS, databases)</li><li>Hybrid AI + RPA for structured and unstructured tasks</li><li>Human-in-the-loop review, guardrails, governance</li></ul>
+        <span class="arrow">→</span>
+      </div>
+      <div class="svc-row">
+        <span class="num">06</span>
+        <h4>Full-Stack AI<br>Implementation</h4>
+        <ul><li>End-to-End Strategy, Research &amp; Technical Architecture</li><li>AI Agents, Automations &amp; Custom AI Applications</li><li>Full Integration Across CRM, ERP, HRIS, Databases</li><li>Secure Deployments (VPC, On-Prem, Hybrid, Private Cloud)</li><li>Workforce Training &amp; Adoption Enablement</li></ul>
+        <span class="arrow">→</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pad" id="serve">
+  <div class="container">
+    <div class="sec-head">
+      <div class="num">/03</div>
+      <h2>Built for<br><em>regulated industries.</em></h2>
+      <p>Where security, governance, and ROI all have to land at once.</p>
+    </div>
+    <div class="who-grid">
+      <div class="indu-card"><span class="num">01</span><h4>Healthcare</h4></div>
+      <div class="indu-card"><span class="num">02</span><h4>Financial<br>Services</h4></div>
+      <div class="indu-card"><span class="num">03</span><h4>Education</h4></div>
+      <div class="indu-card"><span class="num">04</span><h4>Gov't &amp;<br>Public Sector</h4></div>
+    </div>
+    <h6 style="font-family:'Poppins',sans-serif;font-size:11px;color:var(--accent);letter-spacing:.14em;text-transform:uppercase;margin-top:40px;font-weight:500">Partner Categories</h6>
+    <div class="partner-row">
+      <span class="tag">Private Equity</span>
+      <span class="tag">Venture Capital</span>
+      <span class="tag">Technology Partners</span>
+      <span class="tag">Service Providers</span>
+      <span class="tag">Governance Boards</span>
+    </div>
+    <h6 style="font-family:'Poppins',sans-serif;font-size:11px;color:var(--accent);letter-spacing:.14em;text-transform:uppercase;margin-top:28px;font-weight:500">Organization Sizes</h6>
+    <div class="partner-row">
+      <span class="tag">Startup</span>
+      <span class="tag">Small Business</span>
+      <span class="tag">Mid-Market</span>
+      <span class="tag">Enterprise</span>
+    </div>
+  </div>
+</section>
+
+<section class="pad" id="products">
+  <div class="container">
+    <div class="sec-head">
+      <div class="num">/04</div>
+      <h2>Products that <em>ship.</em></h2>
+      <p>Five fielded tools, born inside client engagements.</p>
+    </div>
+    <div class="prod-grid">
+      <div class="prod">
+        <span class="label">FLAGSHIP / 01</span>
+        <div>
+          <h5>AI Scout<br>Tool</h5>
+          <p>Due Diligence Platform for M&amp;A and Market Intelligence.</p>
+        </div>
+        <span class="label">→ Explore</span>
+      </div>
+      <div class="prod">
+        <span class="label">PLATFORM / 02</span>
+        <div>
+          <h5>Multi-Model<br>AI Platform</h5>
+          <p>GPT · Gemini · Claude · Llama — one workspace.</p>
+        </div>
+        <span class="label">→ Explore</span>
+      </div>
+      <div class="prod">
+        <span class="label">GOVTECH / 03</span>
+        <h5>AI Government<br>Proposal Writer</h5>
+        <span class="label">→ Explore</span>
+      </div>
+      <div class="prod">
+        <span class="label">HEALTH / 04</span>
+        <h5>AI Clinical<br>Training Platform</h5>
+        <span class="label">→ Explore</span>
+      </div>
+      <div class="prod">
+        <span class="label">HEALTH / 05</span>
+        <h5>AI Translator<br>for Healthcare</h5>
+        <span class="label">→ Explore</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pad">
+  <div class="container">
+    <div class="sec-head">
+      <div class="num">/05</div>
+      <h2>We get asked<br>this <em>all the time.</em></h2>
+      <p>Short answers. The long ones are a phone call away.</p>
+    </div>
+    <div class="faq-wrap">
+      <details open><summary>What does an enterprise AI implementation consultancy do?</summary><p>An enterprise AI implementation consultancy helps large companies move from AI strategy to production, including use-case selection, solution build, integration, governance, and adoption.</p></details>
+      <details><summary>Why do Fortune 1000 companies choose a premium partner?</summary><p>Fortune 1000 companies choose a premium AI implementation partner for complex integrations, strict compliance requirements, global rollout support, and measurable ROI.</p></details>
+      <details><summary>How is Ajaia different from a traditional consulting firm?</summary><p>Ajaia combines AI strategy consulting with hands-on delivery, so clients get both a practical roadmap and production-ready implementation.</p></details>
+      <details><summary>What industries does Ajaia support?</summary><p>Ajaia supports enterprise AI transformation across regulated and complex industries where security, governance, and scale are critical.</p></details>
+      <details><summary>Can Ajaia deliver custom AI development for enterprise workflows?</summary><p>Yes, Ajaia provides custom AI development for enterprise workflows, including secure integrations with existing systems and internal data.</p></details>
+      <details><summary>How does Ajaia handle responsible AI governance?</summary><p>Ajaia implements responsible AI governance frameworks with policy controls, model oversight, compliance guardrails, and audit-ready processes.</p></details>
+      <details><summary>Does Ajaia provide private AI deployment?</summary><p>Yes, Ajaia supports private AI deployment options designed for data privacy, IP protection, and enterprise security requirements.</p></details>
+      <details><summary>How long does enterprise AI implementation take?</summary><p>Enterprise AI implementation typically starts with a focused pilot in weeks, then scales in phases based on integration complexity and governance needs.</p></details>
+      <details><summary>How does Ajaia measure ROI?</summary><p>Ajaia tracks ROI through baseline and post-launch metrics such as cycle time, cost reduction, quality improvement, and productivity gains.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="cta">
+  <div class="container">
+    <h2>AI moves<br>quickly — <em>and<br>so should you.</em></h2>
+    <div class="row">
+      <p>We'll help you turn uncertainty into an actionable plan built for measurable impact.</p>
+      <a href="mailto:contact@ajaia.ai" class="btn">Let's Connect →</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <h5>Ajaia.</h5>
+        <p>Your full-stack AI transformation partner. People-first. Engineering-led. Built for regulated industries.</p>
+        <p style="margin-top:18px;font-size:13px;color:var(--mute)">contact@ajaia.ai<br>450 Park Avenue South<br>New York, NY 10016</p>
+      </div>
+      <div><h6>Pages</h6><ul><li>Home</li><li>Services</li><li>Who We Serve</li><li>Insights</li><li>About</li><li>Products</li></ul></div>
+      <div><h6>Services</h6><ul><li>AI Strategy &amp; Advisory</li><li>AI Engineering &amp; Automation</li><li>AI Training &amp; Enablement</li><li>Custom AI Development</li><li>AI Agents &amp; Workflow Automation</li><li>Full-Stack AI Implementation</li></ul></div>
+      <div><h6>Company</h6><ul><li>Privacy Policy</li><li>Careers</li><li>Terms &amp; Conditions</li><li>LinkedIn</li></ul></div>
+    </div>
+    <div class="foot-bot">
+      <span>© 2026 Ajaia</span>
+      <span>NYC · Made with intent</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

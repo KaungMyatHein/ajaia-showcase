@@ -1,0 +1,328 @@
+import type { Encounter, Session, TranscriptLine } from "./types";
+
+export const todayEncounters: Encounter[] = [
+  {
+    id: "enc-rm14",
+    room: "Rm 14",
+    patient: { name: "Jorge Ortiz", mrn: "4827193", language: "Spanish" },
+    encounterType: "Bedside",
+    arrivedAt: "14:32",
+    status: "active",
+  },
+  {
+    id: "enc-rm22",
+    room: "Rm 22",
+    patient: { name: "Linna Chen", mrn: "5839204", language: "Mandarin" },
+    encounterType: "Triage",
+    arrivedAt: "13:48",
+    status: "waiting",
+  },
+  {
+    id: "enc-rm31",
+    room: "Rm 31",
+    patient: { name: "Amir Khalil", mrn: "6193847", language: "Arabic" },
+    encounterType: "Discharge",
+    arrivedAt: "13:11",
+    status: "waiting",
+  },
+  {
+    id: "enc-rm08",
+    room: "Rm 08",
+    patient: { name: "Mai Nguyen", mrn: "7204938", language: "Vietnamese" },
+    encounterType: "Bedside",
+    arrivedAt: "12:55",
+    status: "waiting",
+  },
+  {
+    id: "enc-rm17",
+    room: "Rm 17",
+    patient: { name: "Marie Joseph", mrn: "3019847", language: "Haitian Creole" },
+    encounterType: "Med Rec",
+    arrivedAt: "12:02",
+    status: "waiting",
+  },
+];
+
+const ortizTranscript: TranscriptLine[] = [
+  {
+    id: "t1",
+    timestamp: "14:32:00",
+    speaker: "system",
+    original: "Session started",
+    translated: "Encrypted, AES-256",
+  },
+  {
+    id: "t2",
+    timestamp: "14:32:05",
+    speaker: "system",
+    original: "Consent captured in Spanish",
+    translated: "Patient tapped Si, entiendo",
+  },
+  {
+    id: "t3",
+    timestamp: "14:32:18",
+    speaker: "clinician",
+    original: "Where does it hurt the most?",
+    translated: "¿Dónde le duele más?",
+  },
+  {
+    id: "t4",
+    timestamp: "14:32:24",
+    speaker: "patient",
+    original: "Aquí, abajo del lado derecho.",
+    translated: "Here, on the lower right side.",
+  },
+  {
+    id: "t5",
+    timestamp: "14:32:31",
+    speaker: "clinician",
+    original: "On a scale of 1 to 10, how bad is it?",
+    translated: "En una escala del 1 al 10, ¿qué tan fuerte es?",
+  },
+  {
+    id: "t6",
+    timestamp: "14:32:38",
+    speaker: "patient",
+    original: "Ocho. Empezó esta mañana.",
+    translated: "Eight. It started this morning.",
+  },
+  {
+    id: "t7",
+    timestamp: "14:33:02",
+    speaker: "clinician",
+    original: "We'll discharge you tomorrow if the labs come back clean.",
+    translated: "Le daremos de alta mañana si los análisis salen limpios.",
+    clarityFlag: {
+      term: "discharge",
+      chosenMeaning: "Leave the hospital (dar de alta)",
+      candidates: [
+        "Leave the hospital (dar de alta)",
+        "Bodily fluid (secreción)",
+        "Electrical (descarga)",
+      ],
+    },
+  },
+  {
+    id: "t8",
+    timestamp: "14:33:21",
+    speaker: "patient",
+    original: "¿Y si el dolor empeora durante la noche?",
+    translated: "And if the pain gets worse during the night?",
+  },
+  {
+    id: "t9",
+    timestamp: "14:33:38",
+    speaker: "clinician",
+    original: "Press the call button. A nurse will be in within two minutes.",
+    translated: "Presione el botón de llamada. Una enfermera vendrá en dos minutos.",
+  },
+  {
+    id: "t10",
+    timestamp: "14:34:02",
+    speaker: "patient",
+    original: "Gracias. ¿Puedo comer algo ahora?",
+    translated: "Thank you. Can I eat something now?",
+  },
+  {
+    id: "t11",
+    timestamp: "14:34:14",
+    speaker: "clinician",
+    original: "Liquid diet only tonight. Solid food tomorrow.",
+    translated: "Solo dieta líquida esta noche. Comida sólida mañana.",
+    clarityFlag: {
+      term: "liquid diet",
+      chosenMeaning: "Clear fluids only (dieta líquida clara)",
+      candidates: [
+        "Clear fluids only (dieta líquida clara)",
+        "Full liquids (dieta líquida completa)",
+      ],
+    },
+  },
+  {
+    id: "t12",
+    timestamp: "14:34:33",
+    speaker: "patient",
+    original: "Entendido. Gracias, enfermera.",
+    translated: "Understood. Thank you, nurse.",
+  },
+];
+
+export const sessions: Session[] = [
+  {
+    id: "sess-001",
+    startedAt: "2026-05-15T14:32:00",
+    endedAt: "2026-05-15T14:36:52",
+    durationSec: 292,
+    patient: { name: "Jorge Ortiz", mrn: "4827193", language: "Spanish" },
+    clinician: { name: "Maya Rodriguez", role: "RN, Emergency" },
+    encounterType: "Bedside",
+    exchanges: 12,
+    clarityFlags: 2,
+    humanInterpreterMin: 0,
+    outcome: "saved",
+    hash: "4f3a9c8b21d7e0c1b921",
+    transcript: ortizTranscript,
+  },
+  {
+    id: "sess-002",
+    startedAt: "2026-05-15T11:08:00",
+    endedAt: "2026-05-15T11:10:14",
+    durationSec: 134,
+    patient: { name: "Linna Chen", mrn: "5839204", language: "Mandarin" },
+    clinician: { name: "Maya Rodriguez", role: "RN, Emergency" },
+    encounterType: "Triage",
+    exchanges: 7,
+    clarityFlags: 0,
+    humanInterpreterMin: 0,
+    outcome: "discarded",
+    hash: "8a2c4f1e6b39d80c7e44",
+    transcript: [
+      {
+        id: "ch1",
+        timestamp: "11:08:04",
+        speaker: "system",
+        original: "Session started, Mandarin",
+        translated: "Encrypted",
+      },
+      {
+        id: "ch2",
+        timestamp: "11:08:12",
+        speaker: "clinician",
+        original: "What brings you in today?",
+        translated: "您今天为什么来?",
+      },
+      {
+        id: "ch3",
+        timestamp: "11:08:20",
+        speaker: "patient",
+        original: "我头痛三天了。",
+        translated: "I have had a headache for three days.",
+      },
+    ],
+  },
+  {
+    id: "sess-003",
+    startedAt: "2026-05-14T16:21:00",
+    endedAt: "2026-05-14T16:34:18",
+    durationSec: 798,
+    patient: { name: "Amir Khalil", mrn: "6193847", language: "Arabic" },
+    clinician: { name: "David Park", role: "MD, Internal Medicine" },
+    encounterType: "Discharge",
+    exchanges: 24,
+    clarityFlags: 4,
+    humanInterpreterMin: 3,
+    outcome: "saved",
+    hash: "c1d9e3a47f028b6593aa",
+    transcript: [
+      {
+        id: "ak1",
+        timestamp: "16:21:00",
+        speaker: "system",
+        original: "Session started, Arabic",
+        translated: "Encrypted, AES-256",
+      },
+      {
+        id: "ak2",
+        timestamp: "16:25:14",
+        speaker: "system",
+        original: "Human interpreter joined",
+        translated: "Voyce, certified Arabic medical interpreter",
+      },
+      {
+        id: "ak3",
+        timestamp: "16:28:01",
+        speaker: "clinician",
+        original: "Take this antibiotic twice a day with food.",
+        translated: "تناول هذا المضاد الحيوي مرتين في اليوم مع الطعام.",
+      },
+    ],
+  },
+  {
+    id: "sess-004",
+    startedAt: "2026-05-14T10:05:00",
+    endedAt: "2026-05-14T10:09:33",
+    durationSec: 273,
+    patient: { name: "Mai Nguyen", mrn: "7204938", language: "Vietnamese" },
+    clinician: { name: "Sarah Kim", role: "RN, Pediatrics" },
+    encounterType: "Bedside",
+    exchanges: 9,
+    clarityFlags: 1,
+    humanInterpreterMin: 0,
+    outcome: "saved",
+    hash: "5e8f01a92c47b39d6c10",
+    transcript: [
+      {
+        id: "mn1",
+        timestamp: "10:05:00",
+        speaker: "system",
+        original: "Session started",
+        translated: "Encrypted, Vietnamese",
+      },
+    ],
+  },
+  {
+    id: "sess-005",
+    startedAt: "2026-05-13T09:42:00",
+    endedAt: "2026-05-13T09:44:11",
+    durationSec: 131,
+    patient: { name: "Marie Joseph", mrn: "3019847", language: "Haitian Creole" },
+    clinician: { name: "Maya Rodriguez", role: "RN, Emergency" },
+    encounterType: "Med Rec",
+    exchanges: 6,
+    clarityFlags: 0,
+    humanInterpreterMin: 0,
+    outcome: "saved",
+    hash: "9b3c50a8e1d2f476ac88",
+    transcript: [
+      {
+        id: "mj1",
+        timestamp: "09:42:00",
+        speaker: "system",
+        original: "Session started",
+        translated: "Encrypted, Haitian Creole",
+      },
+    ],
+  },
+  {
+    id: "sess-006",
+    startedAt: "2026-05-13T08:15:00",
+    endedAt: "2026-05-13T08:17:42",
+    durationSec: 162,
+    patient: { name: "Boris Volkov", mrn: "4081726", language: "Russian" },
+    clinician: { name: "Maya Rodriguez", role: "RN, Emergency" },
+    encounterType: "Triage",
+    exchanges: 5,
+    clarityFlags: 1,
+    humanInterpreterMin: 0,
+    outcome: "discarded",
+    hash: "2a7e8c4d903f15b6e711",
+    transcript: [
+      {
+        id: "bv1",
+        timestamp: "08:15:00",
+        speaker: "system",
+        original: "Session started",
+        translated: "Encrypted, Russian",
+      },
+    ],
+  },
+];
+
+export const dashboardStats = {
+  encountersToday: todayEncounters.length,
+  sessionsToday: 8,
+  avgTimeToFirstWord: "11s",
+  clarityFlagRate: "14%",
+  humanEscalationRate: "6%",
+  topLanguage: "Spanish",
+};
+
+export function getSessionById(id: string): Session | undefined {
+  return sessions.find((s) => s.id === id);
+}
+
+export function formatDuration(sec: number): string {
+  const m = Math.floor(sec / 60);
+  const s = sec % 60;
+  return `${m}m ${s}s`;
+}

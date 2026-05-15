@@ -1,0 +1,4 @@
+:HL["/ajaia-showcase/app-design/mobile/_next/static/chunks/123doanyjnwwq.css","style"]
+:HL["/ajaia-showcase/app-design/mobile/_next/static/chunks/0jngg_ob95np7.css","style"]
+:HL["/ajaia-showcase/app-design/mobile/_next/static/chunks/0ht7v66iw30ec.css","style"]
+0:{"tree":{"name":"","param":null,"prefetchHints":16,"slots":{"children":{"name":"/_not-found","param":null,"prefetchHints":0,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":0,"slots":null}}}}},"staleTime":300,"buildId":"_vgNr2KrO0YmfjUJXnKbz"}

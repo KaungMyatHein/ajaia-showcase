@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Ajaia — Portfolio Showcase · Two design tracks, one day</title>
+<link rel="icon" type="image/png" href="https://framerusercontent.com/images/SwLKG2BDrOXUX2e0JqYPlXpNJQ.png" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" href="https://framerusercontent.com/images/wnzrOXhG4AHiiECbyYT9PABCgg.png" media="(prefers-color-scheme: dark)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#000826;--bg-2:#000510;--surface:#0a2d8c;--surface-2:#001448;
+    --pale:#e1eeff;--pale-2:#cfe1f9;
+    --navy:#001d6b;--navy-2:#000f3a;
+    --accent:#97c2f8;--accent-deep:#6b9ee0;--accent-bright:#b8d3fb;
+    --text:#fff;--mute:#a8bce0;--mute-2:#7a92c4;
+    --border:#1a3a8c;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-font-smoothing:antialiased}
+  html,body{background:var(--bg);color:var(--text);font-family:'Poppins',sans-serif;letter-spacing:-.32px;min-height:100vh}
+  a{color:inherit;text-decoration:none}
+  h1,h2,h3,h4{font-family:'Montserrat',sans-serif;font-weight:600}
+
+  body::before{content:"";position:fixed;top:-30%;left:50%;transform:translateX(-50%);width:1400px;height:1000px;background:radial-gradient(ellipse,rgba(151,194,248,.18),transparent 55%);pointer-events:none;z-index:0}
+
+  nav{position:sticky;top:0;z-index:50;background:rgba(0,8,38,.78);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);height:64px}
+  nav .row{max-width:1280px;margin:0 auto;padding:0 28px;height:100%;display:flex;align-items:center;justify-content:space-between}
+  .logo{display:flex;align-items:center;gap:10px}
+  .logo img{height:24px;width:auto;filter:brightness(1.05)}
+  .logo .blip{width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent);animation:pulse 1.8s ease-in-out infinite}
+  @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.85)}}
+  .nav-links{display:flex;gap:28px;font-size:14px;color:var(--mute)}
+  .nav-links a:hover{color:var(--accent)}
+  .nav-links a{transition:color .15s}
+
+  .wrap{max-width:1280px;margin:0 auto;padding:0 28px;position:relative;z-index:2}
+  header.hero{padding:80px 0 56px;text-align:center}
+  .eyebrow{display:inline-flex;align-items:center;gap:10px;padding:6px 16px 6px 6px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);font-family:'Poppins',sans-serif;font-size:13px;color:var(--mute);font-weight:400}
+  .eyebrow .new{font-family:'Montserrat',sans-serif;font-size:11px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--accent);color:var(--bg);letter-spacing:.04em;text-transform:uppercase}
+  h1.hero{font-size:clamp(48px,7vw,96px);font-weight:600;letter-spacing:-3.3px;line-height:1.02;max-width:18ch;margin:24px auto 0}
+  h1.hero em{font-style:normal;background:linear-gradient(180deg,#fff 0%,var(--accent) 70%,var(--accent-deep) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .deck{font-family:'Poppins',sans-serif;font-size:19px;color:var(--mute);max-width:54ch;line-height:1.55;margin:24px auto 0;font-weight:300}
+  .deck b{color:var(--accent);font-weight:500}
+  .meta{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--mute-2);margin-top:24px;letter-spacing:.06em}
+
+  .projects{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:32px 0 80px}
+  .card{background:var(--surface-2);border:1px solid var(--border);border-radius:24px;overflow:hidden;display:flex;flex-direction:column;transition:transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s,border-color .3s;cursor:pointer;position:relative}
+  .card:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:0 30px 80px rgba(0,0,0,.5),0 0 0 1px var(--accent-deep)}
+  .card-body{padding:32px 32px 28px;display:flex;flex-direction:column;gap:14px;border-bottom:1px solid var(--border)}
+  .card-tag{display:inline-flex;align-items:center;gap:8px;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--accent);letter-spacing:.08em;text-transform:uppercase;font-weight:500}
+  .card-tag::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 8px var(--accent)}
+  .card h2{font-family:'Montserrat',sans-serif;font-size:32px;font-weight:600;letter-spacing:-1.2px;line-height:1.1}
+  .card h2 em{font-style:normal;color:var(--accent)}
+  .card p{font-family:'Poppins',sans-serif;font-size:15px;color:var(--mute);line-height:1.6;font-weight:300;max-width:42ch}
+  .stack{margin-top:6px;display:flex;flex-wrap:wrap;gap:6px}
+  .stack span{font-family:'JetBrains Mono',monospace;font-size:11px;padding:4px 10px;border-radius:999px;background:rgba(151,194,248,.1);color:var(--accent-bright);border:1px solid rgba(151,194,248,.18)}
+  .card-cta{display:inline-flex;align-items:center;gap:8px;font-family:'Montserrat',sans-serif;font-size:14px;font-weight:600;color:var(--accent);margin-top:6px;align-self:flex-start;padding:10px 0;transition:gap .25s}
+  .card:hover .card-cta{gap:14px}
+  .card-cta::after{content:"→";display:inline-block;transition:transform .25s}
+  .card:hover .card-cta::after{transform:translateX(2px)}
+
+  .preview{position:relative;background:var(--bg-2);overflow:hidden;flex-grow:1;min-height:340px;display:grid;place-items:center;padding:28px}
+  .preview iframe{border:0;display:block;background:#fff}
+  .preview.desktop{padding:0;background:linear-gradient(180deg,var(--surface-2) 0%,var(--bg-2) 100%)}
+  .browser-frame{width:92%;margin:24px auto;border-radius:12px;overflow:hidden;background:var(--bg);border:1px solid var(--border);box-shadow:0 20px 60px rgba(0,0,0,.6)}
+  .browser-bar{display:flex;align-items:center;gap:8px;padding:10px 14px;background:#1a1a2e;border-bottom:1px solid var(--border)}
+  .browser-bar i{width:11px;height:11px;border-radius:50%;background:#3a3a4a}
+  .browser-bar i:nth-child(1){background:#ff5f56}
+  .browser-bar i:nth-child(2){background:#ffbd2e}
+  .browser-bar i:nth-child(3){background:#27c93f}
+  .browser-bar .url{margin-left:14px;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--mute-2);background:rgba(255,255,255,.06);padding:4px 12px;border-radius:6px;flex:1;max-width:300px;text-align:center}
+  .desktop iframe{width:100%;aspect-ratio:16/10;background:#fff;display:block}
+  .iphone-frame{width:240px;height:480px;border-radius:38px;background:#000;border:8px solid #1a1a2e;padding:6px;box-shadow:0 30px 70px rgba(0,0,0,.7),inset 0 0 0 2px #2a2a3e;position:relative}
+  .iphone-frame::before{content:"";position:absolute;top:14px;left:50%;transform:translateX(-50%);width:90px;height:24px;background:#000;border-radius:14px;z-index:2}
+  .iphone-frame iframe{width:100%;height:100%;border-radius:30px;background:#fff;display:block}
+
+  .process{padding:48px 0 80px;border-top:1px solid var(--border)}
+  .process h3{font-family:'Montserrat',sans-serif;font-size:22px;font-weight:600;letter-spacing:-.6px;margin-bottom:24px;color:#fff}
+  .process h3 .label{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--accent-deep);font-weight:500;letter-spacing:.1em;text-transform:uppercase;display:block;margin-bottom:6px}
+  .docs-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+  .doc-card{padding:22px 24px;background:var(--surface-2);border:1px solid var(--border);border-radius:14px;transition:all .25s;cursor:pointer;display:flex;flex-direction:column;gap:8px}
+  .doc-card:hover{border-color:var(--accent);background:var(--surface)}
+  .doc-card .doc-name{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--accent);font-weight:500}
+  .doc-card .doc-title{font-family:'Montserrat',sans-serif;font-size:16px;font-weight:600;letter-spacing:-.3px}
+  .doc-card .doc-desc{font-family:'Poppins',sans-serif;font-size:13px;color:var(--mute);line-height:1.5;font-weight:300}
+
+  footer{padding:32px 0 40px;border-top:1px solid var(--border);background:var(--bg-2);font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--mute-2);margin-top:24px}
+  footer .row{max-width:1280px;margin:0 auto;padding:0 28px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+
+  @media(max-width:900px){
+    .projects{grid-template-columns:1fr}
+    .nav-links{display:none}
+    .iphone-frame{width:200px;height:400px}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="row">
+    <a href="#" class="logo"><img src="https://framerusercontent.com/images/1WLelqbeyj7nE3eRuorp4vURh4c.png" alt="Ajaia" /><span class="blip"></span></a>
+    <div class="nav-links">
+      <a href="#projects">Projects</a>
+      <a href="#process">Process</a>
+      <a href="website/designs.html">10 designs</a>
+      <a href="workflow/WORKFLOW.md">Workflow</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow"><span class="new">2026</span>Two design tracks, one working day</div>
+    <h1 class="hero">Marketing site &amp; <em>mobile UI prototype</em></h1>
+    <p class="deck">A multi-direction <b>marketing landing page</b> built from real Ajaia brand DNA, alongside a clinical <b>AI Translator mobile UI</b> prototype with dual-device workflow. Both shipped in a single working day with Claude as the design partner.</p>
+    <div class="meta">SHOWCASE · v.01 · NEW YORK</div>
+  </div>
+</header>
+
+<section id="projects" class="wrap">
+  <div class="projects">
+
+    <a class="card" href="website/design-10-hybrid.html" target="_blank" rel="noopener">
+      <div class="card-body">
+        <span class="card-tag">Track 01 · Marketing</span>
+        <h2>Marketing<br><em>Landing Page</em></h2>
+        <p>10 distinct design directions explored, then converged into a single hybrid: Brutalist hero typography, Apple sequential body sections, PlayStation immersive CTA. Built on real Ajaia brand assets — official logo, pillar illustrations, foundation-model partner logos.</p>
+        <div class="stack">
+          <span>HTML / CSS</span><span>Montserrat / Poppins</span><span>Phosphor</span><span>Iconify logos</span><span>Parallax</span>
+        </div>
+        <span class="card-cta">Open landing page</span>
+      </div>
+      <div class="preview desktop">
+        <div class="browser-frame">
+          <div class="browser-bar"><i></i><i></i><i></i><span class="url">ajaia.ai</span></div>
+          <iframe src="website/design-10-hybrid.html" loading="lazy" title="Marketing landing page preview"></iframe>
+        </div>
+      </div>
+    </a>
+
+    <a class="card" href="app-design/mobile/" target="_blank" rel="noopener">
+      <div class="card-body">
+        <span class="card-tag">Track 02 · Mobile UI</span>
+        <h2>AI Translator<br><em>Clinical Mobile UI</em></h2>
+        <p>Dual-device translation prototype for bedside healthcare workflows — clinician's iPhone + patient's iPad with monolingual UI per role. Phase state machine: Home → Setup → Consent → Live chat → End audit. Built on iOS Human Interface Guidelines primitives.</p>
+        <div class="stack">
+          <span>Next.js 16</span><span>React 19</span><span>Mantine v9</span><span>iOS HIG</span><span>Static export</span>
+        </div>
+        <span class="card-cta">Open mobile prototype</span>
+      </div>
+      <div class="preview">
+        <div class="iphone-frame">
+          <iframe src="app-design/mobile/" loading="lazy" title="Mobile UI preview"></iframe>
+        </div>
+      </div>
+    </a>
+
+  </div>
+</section>
+
+<section id="process" class="process wrap">
+  <h3><span class="label">Process notes</span>How it was built</h3>
+  <div class="docs-row">
+    <a class="doc-card" href="workflow/WORKFLOW.md">
+      <span class="doc-name">WORKFLOW.md</span>
+      <span class="doc-title">Working-day retrospective</span>
+      <span class="doc-desc">Both tracks chronologically — phases, pivots, AI collaboration patterns that worked and didn't.</span>
+    </a>
+    <a class="doc-card" href="workflow/UI_FLOW.md">
+      <span class="doc-name">UI_FLOW.md</span>
+      <span class="doc-title">Mobile UX flow spec</span>
+      <span class="doc-desc">Hero flow, platforms, journey, 8 ASCII wireframes, states, assumptions, open questions.</span>
+    </a>
+    <a class="doc-card" href="workflow/RESEARCH.md">
+      <span class="doc-name">RESEARCH.md</span>
+      <span class="doc-title">Competitive landscape</span>
+      <span class="doc-desc">8 competitor scans, 5 archetypes mapped, UX patterns, the strategic wedge.</span>
+    </a>
+    <a class="doc-card" href="website/designs.html">
+      <span class="doc-name">designs.html</span>
+      <span class="doc-title">All 10 marketing variants</span>
+      <span class="doc-desc">Browse Editorial Swiss · Brutalist · Magazine · Terminal · Spotify · Apple · PlayStation · Linear · Hybrid.</span>
+    </a>
+  </div>
+</section>
+
+<footer>
+  <div class="row">
+    <span>© 2026 · Ajaia portfolio recreation · Built with Claude Code (Opus 4.7)</span>
+    <span>NYC · 2026-05-15</span>
+  </div>
+</footer>
+
+</body>
+</html>

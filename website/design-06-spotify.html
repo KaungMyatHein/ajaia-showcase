@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Ajaia — Your AI workspace.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#000826;--bg-sidebar:#000510;--bg-card:#001d6b;--bg-card-2:#0a2d8c;
+    --bg-hover:#001f78;--pale:#e1eeff;--pale-2:#cfe1f9;
+    --accent:#97c2f8;--accent-bright:#b8d3fb;
+    --text:#ffffff;--mute:#a8bce0;--mute-2:#7a92c4;
+    --border:#1a3a8c;--radius:20px;--radius-sm:13px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-font-smoothing:antialiased}
+  html,body{background:var(--bg);color:var(--text);font-family:'Poppins',sans-serif;letter-spacing:-.32px}
+  a{color:inherit;text-decoration:none}
+  h1,h2,h3,h4,h5,h6{font-family:'Montserrat',sans-serif;font-weight:600}
+
+  .app{display:grid;grid-template-columns:280px 1fr;gap:8px;padding:8px;min-height:100vh;padding-bottom:96px}
+  .sidebar{background:var(--bg-sidebar);border-radius:var(--radius);padding:24px 12px;display:flex;flex-direction:column;gap:8px;position:sticky;top:8px;height:calc(100vh - 104px);overflow-y:auto}
+  .brand{display:flex;align-items:center;gap:12px;padding:12px 12px 18px;font-family:'Montserrat',sans-serif;font-weight:600;font-size:22px;letter-spacing:-.66px}
+  .brand .dot{width:14px;height:14px;border-radius:50%;background:var(--accent);box-shadow:0 0 16px var(--accent)}
+  .sb-section{background:var(--bg-card);border-radius:var(--radius);padding:16px 8px}
+  .sb-nav{display:flex;flex-direction:column;gap:2px}
+  .sb-link{display:flex;align-items:center;gap:14px;padding:12px 16px;border-radius:var(--radius-sm);color:var(--mute);font-weight:500;font-size:14.5px;transition:all .15s}
+  .sb-link:hover{color:var(--text);background:rgba(255,255,255,.04)}
+  .sb-link.active{color:var(--text)}
+  .sb-link svg{width:22px;height:22px;flex-shrink:0}
+  .sb-lib{flex-grow:1}
+  .sb-lib-head{display:flex;align-items:center;justify-content:space-between;padding:6px 10px 12px}
+  .sb-lib-head h6{font-family:'Poppins',sans-serif;font-size:13px;font-weight:500;color:var(--mute);text-transform:none;letter-spacing:0}
+  .sb-lib-head h6::before{content:"≡ ";color:var(--mute-2);margin-right:8px}
+  .sb-lib-head .plus{width:30px;height:30px;border-radius:50%;color:var(--mute);display:grid;place-items:center;cursor:pointer}
+  .sb-lib-head .plus:hover{background:rgba(255,255,255,.08);color:var(--text)}
+  .sb-filters{display:flex;gap:6px;padding:0 8px 10px;flex-wrap:wrap}
+  .sb-filter{padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.06);font-size:12px;color:var(--text);cursor:pointer}
+  .sb-filter.active{background:var(--text);color:var(--bg)}
+  .sb-search{padding:0 8px 8px}
+  .sb-search input{width:100%;padding:8px 12px;border-radius:var(--radius-sm);background:rgba(255,255,255,.05);border:0;color:var(--text);font-size:13px;font-family:'Poppins',sans-serif}
+  .sb-list{display:flex;flex-direction:column;gap:2px;padding:0 4px}
+  .sb-item{display:flex;align-items:center;gap:12px;padding:8px;border-radius:var(--radius-sm);cursor:pointer}
+  .sb-item:hover{background:rgba(255,255,255,.06)}
+  .sb-item .cover{width:48px;height:48px;border-radius:8px;background:linear-gradient(135deg,var(--accent),var(--bg-card));flex-shrink:0;display:grid;place-items:center;color:var(--bg);font-weight:700;font-family:'Montserrat',sans-serif;font-size:18px}
+  .sb-item .cover.alt2{background:linear-gradient(135deg,#6b9ee0,#1a3a8c)}
+  .sb-item .cover.alt3{background:linear-gradient(135deg,#b8d3fb,#0a2d8c)}
+  .sb-item .cover.alt4{background:linear-gradient(135deg,#e1eeff,#264bb0)}
+  .sb-item .cover.alt5{background:linear-gradient(135deg,#cfe1f9,#001f78)}
+  .sb-item .t{font-size:14px;font-weight:500;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .sb-item .s{font-size:12px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+  .main{background:linear-gradient(180deg,var(--bg-card) 0%,#0a1d4d 350px,var(--bg) 700px);border-radius:var(--radius);overflow:auto;position:relative}
+  .topbar{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:14px 24px;background:linear-gradient(180deg,rgba(0,8,38,.85),transparent);backdrop-filter:blur(12px);gap:16px}
+  .nav-arrows{display:flex;gap:8px}
+  .nav-arrows button{width:36px;height:36px;border-radius:50%;background:rgba(0,0,0,.5);border:0;color:var(--text);cursor:pointer;font-size:16px;display:grid;place-items:center}
+  .search-bar{flex:1;max-width:420px;position:relative}
+  .search-bar input{width:100%;padding:11px 16px 11px 44px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid transparent;color:var(--text);font-size:14px;font-family:'Poppins',sans-serif}
+  .search-bar::before{content:"⌕";position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--mute);font-size:18px}
+  .top-right{display:flex;align-items:center;gap:14px}
+  .top-btn{padding:9px 18px;border-radius:999px;font-family:'Montserrat',sans-serif;font-weight:600;font-size:13px;cursor:pointer;background:var(--accent);color:#000;border:0}
+  .top-btn:hover{transform:scale(1.04)}
+  .top-btn.ghost{background:transparent;color:var(--text);border:1px solid rgba(255,255,255,.2)}
+  .avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--bg-card));display:grid;place-items:center;color:var(--bg);font-weight:600;font-size:14px;cursor:pointer}
+
+  .content{padding:8px 24px 32px;display:flex;flex-direction:column;gap:32px}
+
+  .hero-featured{padding:24px 0 8px;display:flex;flex-direction:column;gap:18px}
+  .greet{font-family:'Poppins',sans-serif;font-size:14px;color:var(--mute)}
+  .greet b{color:var(--accent);font-weight:500}
+  .hero-h{font-family:'Montserrat',sans-serif;font-size:clamp(40px,5vw,72px);font-weight:600;letter-spacing:-3.3px;line-height:1;max-width:18ch}
+  .hero-h em{font-style:normal;color:var(--accent)}
+  .hero-sub{font-size:17px;color:var(--pale-2);max-width:60ch;line-height:1.55;font-weight:300;margin-top:4px}
+  .hero-cta-row{display:flex;align-items:center;gap:14px;margin-top:8px}
+  .play-btn{width:56px;height:56px;border-radius:50%;background:var(--accent);color:#000;border:0;display:grid;place-items:center;cursor:pointer;font-size:20px;flex-shrink:0}
+  .play-btn:hover{transform:scale(1.05);background:var(--accent-bright)}
+  .small-btn{padding:11px 22px;border-radius:999px;background:transparent;border:1px solid rgba(255,255,255,.25);color:var(--text);font-family:'Montserrat',sans-serif;font-size:13px;font-weight:600;cursor:pointer}
+
+  .quick-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .quick{display:flex;align-items:center;gap:0;background:rgba(255,255,255,.06);border-radius:var(--radius-sm);overflow:hidden;cursor:pointer;height:64px}
+  .quick:hover{background:rgba(255,255,255,.12)}
+  .quick .cover{width:64px;height:64px;background:linear-gradient(135deg,var(--accent),var(--bg-card));flex-shrink:0;display:grid;place-items:center;color:#000;font-family:'Montserrat',sans-serif;font-weight:700;font-size:22px}
+  .quick:nth-child(2) .cover{background:linear-gradient(135deg,#6b9ee0,#1a3a8c)}
+  .quick:nth-child(3) .cover{background:linear-gradient(135deg,#b8d3fb,#0a2d8c)}
+  .quick:nth-child(4) .cover{background:linear-gradient(135deg,#e1eeff,#264bb0)}
+  .quick .name{font-family:'Montserrat',sans-serif;font-size:14px;font-weight:600;padding:0 16px;letter-spacing:-.2px}
+
+  .section{display:flex;flex-direction:column;gap:18px}
+  .section-head{display:flex;align-items:end;justify-content:space-between}
+  .section-head h2{font-family:'Montserrat',sans-serif;font-size:24px;font-weight:600;letter-spacing:-.8px;cursor:pointer}
+  .section-head h2:hover{text-decoration:underline}
+  .section-head .more{font-family:'Poppins',sans-serif;font-size:12px;color:var(--mute);font-weight:600;text-transform:uppercase;letter-spacing:.1em;cursor:pointer}
+
+  .card-row{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+  .album{padding:16px;background:rgba(255,255,255,.04);border-radius:13px;cursor:pointer;position:relative}
+  .album:hover{background:rgba(255,255,255,.08)}
+  .album-cover{aspect-ratio:1;border-radius:8px;background:linear-gradient(135deg,var(--accent),var(--bg-card));position:relative;overflow:hidden;display:grid;place-items:center;margin-bottom:14px;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+  .album:nth-child(2) .album-cover{background:linear-gradient(135deg,#6b9ee0,#1a3a8c)}
+  .album:nth-child(3) .album-cover{background:linear-gradient(135deg,#b8d3fb,#0a2d8c)}
+  .album:nth-child(4) .album-cover{background:linear-gradient(135deg,#cfe1f9,#001f78)}
+  .album:nth-child(5) .album-cover{background:linear-gradient(135deg,#e1eeff,#264bb0)}
+  .album-cover .glyph{font-family:'Montserrat',sans-serif;font-size:64px;font-weight:700;color:rgba(0,0,0,.4);letter-spacing:-3px}
+  .album-cover .play{position:absolute;bottom:10px;right:10px;width:42px;height:42px;border-radius:50%;background:var(--accent);color:#000;display:grid;place-items:center;font-size:16px;opacity:0;transform:translateY(8px);transition:all .25s}
+  .album:hover .album-cover .play{opacity:1;transform:translateY(0)}
+  .album .t{font-family:'Montserrat',sans-serif;font-size:15px;font-weight:600;letter-spacing:-.3px;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .album .s{font-size:13px;color:var(--mute);margin-top:4px;line-height:1.4}
+
+  .h-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .indu{aspect-ratio:1.4;border-radius:13px;padding:16px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;overflow:hidden}
+  .indu:hover{transform:scale(1.02)}
+  .indu:nth-child(1){background:linear-gradient(135deg,#001d6b,#000826)}
+  .indu:nth-child(2){background:linear-gradient(135deg,#0a2d8c,#001448)}
+  .indu:nth-child(3){background:linear-gradient(135deg,#6b9ee0,#001d6b)}
+  .indu:nth-child(4){background:linear-gradient(135deg,#97c2f8,#001d6b);color:#000}
+  .indu h4{font-family:'Montserrat',sans-serif;font-size:22px;font-weight:600;letter-spacing:-.6px;line-height:1.05}
+  .indu .ft{font-family:'Poppins',sans-serif;font-size:12px;font-weight:500;opacity:.8}
+
+  .track-list{background:rgba(255,255,255,.04);border-radius:13px;padding:8px 0;display:flex;flex-direction:column}
+  .track-list-head{display:grid;grid-template-columns:32px 1.4fr 1fr 100px 60px;gap:14px;padding:10px 24px 8px;font-family:'Poppins',sans-serif;font-size:11px;color:var(--mute);text-transform:uppercase;letter-spacing:.1em;border-bottom:1px solid rgba(255,255,255,.05);font-weight:500;align-items:center}
+  .track{display:grid;grid-template-columns:32px 1.4fr 1fr 100px 60px;gap:14px;padding:10px 24px;align-items:center;cursor:pointer;border-radius:6px}
+  .track:hover{background:rgba(255,255,255,.07)}
+  .track .num{font-size:14px;color:var(--mute);text-align:center}
+  .track .name{display:flex;align-items:center;gap:14px;min-width:0}
+  .track .name .mini{width:42px;height:42px;border-radius:7px;background:linear-gradient(135deg,var(--accent),var(--bg-card));display:grid;place-items:center;color:#000;font-family:'Montserrat',sans-serif;font-weight:700;font-size:13px;flex-shrink:0}
+  .track:nth-child(odd) .name .mini{background:linear-gradient(135deg,#6b9ee0,#1a3a8c)}
+  .track .name .lab{display:flex;flex-direction:column;min-width:0}
+  .track .name .lab b{font-family:'Montserrat',sans-serif;font-size:14.5px;font-weight:600;color:var(--text);letter-spacing:-.2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .track .name .lab s{text-decoration:none;font-size:12.5px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .track .album-ref{font-size:13px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .track .badge{font-family:'Poppins',sans-serif;font-size:11px;padding:4px 10px;border-radius:999px;background:rgba(151,194,248,.15);color:var(--accent);font-weight:500;text-align:center;justify-self:start}
+  .track .dur{font-size:13px;color:var(--mute);text-align:right;font-family:'JetBrains Mono',monospace}
+
+  .ep-list{display:flex;flex-direction:column;gap:6px}
+  .ep{display:grid;grid-template-columns:64px 1fr 90px;gap:18px;padding:14px;background:rgba(255,255,255,.04);border-radius:13px;cursor:pointer;align-items:center}
+  .ep:hover{background:rgba(255,255,255,.08)}
+  .ep .play-mini{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.1);display:grid;place-items:center;color:var(--accent);font-size:14px}
+  .ep b{display:block;font-family:'Montserrat',sans-serif;font-size:15px;font-weight:600;letter-spacing:-.3px;margin-bottom:4px}
+  .ep p{font-size:13.5px;color:var(--mute);line-height:1.5}
+  .ep .len{font-size:12px;color:var(--mute);text-align:right;font-family:'JetBrains Mono',monospace}
+
+  .cta-card{padding:48px;border-radius:var(--radius);background:linear-gradient(135deg,#001d6b 0%,#001448 50%,#0a2d8c 100%);position:relative;overflow:hidden}
+  .cta-card::before{content:"";position:absolute;top:-200px;right:-200px;width:600px;height:600px;background:radial-gradient(circle,rgba(151,194,248,.25),transparent 60%);pointer-events:none}
+  .cta-card h2{font-family:'Montserrat',sans-serif;font-size:clamp(36px,4.5vw,60px);font-weight:600;letter-spacing:-2px;line-height:1.05;max-width:18ch;position:relative}
+  .cta-card h2 em{font-style:normal;color:var(--accent)}
+  .cta-card p{font-size:16px;color:var(--pale-2);margin-top:18px;max-width:48ch;font-weight:300;line-height:1.55;position:relative}
+  .cta-card .row{display:flex;gap:12px;margin-top:28px;position:relative}
+
+  .nowplaying{position:fixed;left:8px;right:8px;bottom:8px;height:80px;background:linear-gradient(90deg,var(--accent) 0%,#6b9ee0 100%);color:#000;border-radius:var(--radius);padding:0 24px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:24px;box-shadow:0 12px 40px rgba(0,0,0,.4);z-index:30}
+  .np-left{display:flex;align-items:center;gap:14px}
+  .np-cover{width:52px;height:52px;border-radius:8px;background:#000;display:grid;place-items:center;color:var(--accent);font-family:'Montserrat',sans-serif;font-weight:700;font-size:18px}
+  .np-info b{font-family:'Montserrat',sans-serif;font-weight:600;font-size:14.5px;letter-spacing:-.3px;display:block}
+  .np-info s{text-decoration:none;font-size:12px;opacity:.7}
+  .np-controls{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:380px}
+  .np-buttons{display:flex;align-items:center;gap:18px}
+  .np-buttons button{width:32px;height:32px;border-radius:50%;border:0;background:transparent;color:#000;cursor:pointer;font-size:16px;display:grid;place-items:center;opacity:.7}
+  .np-buttons .pp{width:38px;height:38px;background:#000;color:var(--accent);opacity:1}
+  .np-progress{display:flex;align-items:center;gap:10px;width:100%;font-family:'JetBrains Mono',monospace;font-size:11px}
+  .np-bar{flex:1;height:4px;border-radius:2px;background:rgba(0,0,0,.25);position:relative;overflow:hidden}
+  .np-bar::after{content:"";position:absolute;left:0;top:0;height:100%;width:42%;background:#000;border-radius:2px}
+  .np-right{display:flex;justify-content:flex-end;align-items:center;gap:14px;font-family:'Poppins',sans-serif;font-size:13px;font-weight:500}
+  .np-right .live{display:inline-flex;align-items:center;gap:6px}
+  .np-right .live::before{content:"";width:8px;height:8px;border-radius:50%;background:#000;animation:pulse 1.5s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+
+  @media(max-width:1100px){
+    .app{grid-template-columns:1fr}
+    .sidebar{display:none}
+    .card-row,.quick-grid,.h-strip{grid-template-columns:repeat(2,1fr)}
+    .track,.track-list-head{grid-template-columns:1fr;gap:6px}
+    .nowplaying{grid-template-columns:1fr;height:auto;padding:14px 24px;gap:8px}
+    .np-controls{min-width:0;width:100%}
+  }
+</style>
+</head>
+<body>
+
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand"><span class="dot"></span>Ajaia</div>
+
+    <div class="sb-section">
+      <nav class="sb-nav">
+        <a class="sb-link active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg>Home</a>
+        <a class="sb-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4-4"/></svg>Search</a>
+        <a class="sb-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Services</a>
+        <a class="sb-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/><path d="M3 12h18"/></svg>Who We Serve</a>
+        <a class="sb-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6h18M3 12h18M3 18h18"/></svg>Insights</a>
+        <a class="sb-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>About</a>
+      </nav>
+    </div>
+
+    <div class="sb-section sb-lib">
+      <div class="sb-lib-head"><h6>Your Engagements</h6><div class="plus">+</div></div>
+      <div class="sb-filters"><span class="sb-filter active">Active</span><span class="sb-filter">Pilots</span><span class="sb-filter">Shipped</span></div>
+      <div class="sb-search"><input placeholder="Search engagements" /></div>
+      <div class="sb-list">
+        <div class="sb-item"><div class="cover">SC</div><div><span class="t">AI Scout Tool</span><br><span class="s">M&amp;A Due Diligence · Live</span></div></div>
+        <div class="sb-item"><div class="cover alt2">MM</div><div><span class="t">Multi-Model AI Platform</span><br><span class="s">GPT · Claude · Gemini</span></div></div>
+        <div class="sb-item"><div class="cover alt3">GP</div><div><span class="t">Gov Proposal Writer</span><br><span class="s">RFP · GovTech</span></div></div>
+        <div class="sb-item"><div class="cover alt4">CT</div><div><span class="t">Clinical Training</span><br><span class="s">Healthcare · Q3</span></div></div>
+        <div class="sb-item"><div class="cover alt5">TR</div><div><span class="t">Healthcare Translator</span><br><span class="s">Healthcare · Pilot</span></div></div>
+        <div class="sb-item"><div class="cover">FA</div><div><span class="t">FAIO — Fractional AI Officer</span><br><span class="s">Advisory · Monthly</span></div></div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <div class="nav-arrows"><button>‹</button><button>›</button></div>
+      <div class="search-bar"><input placeholder="Find a service, product, or industry…" /></div>
+      <div class="top-right">
+        <button class="top-btn ghost">Sign in</button>
+        <button class="top-btn">Let's Connect</button>
+        <div class="avatar">A</div>
+      </div>
+    </div>
+
+    <div class="content">
+
+      <section class="hero-featured">
+        <span class="greet">2026 · Now playing in <b>New York</b></span>
+        <h1 class="hero-h">Turning AI curiosity into <em>AI capability.</em></h1>
+        <p class="hero-sub">Ajaia is an enterprise AI consulting and implementation firm helping organizations define AI strategy, train their workforce, optimize critical workflows, and deploy secure, scalable AI systems.</p>
+        <div class="hero-cta-row">
+          <button class="play-btn">▶</button>
+          <button class="small-btn">Let's Connect</button>
+          <button class="small-btn" style="border-color:transparent;color:var(--mute)">⋯ More</button>
+        </div>
+      </section>
+
+      <div class="quick-grid">
+        <div class="quick"><div class="cover">◇</div><div class="name">AI Strategy</div></div>
+        <div class="quick"><div class="cover">◎</div><div class="name">Workforce Enablement</div></div>
+        <div class="quick"><div class="cover">◐</div><div class="name">Process Optimization</div></div>
+        <div class="quick"><div class="cover">◍</div><div class="name">Custom AI Development</div></div>
+      </div>
+
+      <section class="section">
+        <div class="section-head"><h2>Featured for Enterprise</h2><span class="more">Show all</span></div>
+        <div class="card-row">
+          <div class="album"><div class="album-cover"><span class="glyph">SC</span><div class="play">▶</div></div><div class="t">AI Scout</div><div class="s">Due Diligence Platform for M&amp;A and Market Intelligence</div></div>
+          <div class="album"><div class="album-cover"><span class="glyph">MM</span><div class="play">▶</div></div><div class="t">Multi-Model AI Platform</div><div class="s">GPT · Gemini · Claude · Llama</div></div>
+          <div class="album"><div class="album-cover"><span class="glyph">GP</span><div class="play">▶</div></div><div class="t">AI Gov Proposal Writer</div><div class="s">RFP · public sector</div></div>
+          <div class="album"><div class="album-cover"><span class="glyph">CT</span><div class="play">▶</div></div><div class="t">AI Clinical Training</div><div class="s">Healthcare LMS</div></div>
+          <div class="album"><div class="album-cover"><span class="glyph">TR</span><div class="play">▶</div></div><div class="t">AI Translator</div><div class="s">for Healthcare</div></div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head"><h2>Industries we serve</h2><span class="more">Show all</span></div>
+        <div class="h-strip">
+          <div class="indu"><h4>Healthcare</h4><span class="ft">HIPAA · PHI · clinical</span></div>
+          <div class="indu"><h4>Financial Services</h4><span class="ft">SOC2 · audit-ready</span></div>
+          <div class="indu"><h4>Education</h4><span class="ft">FERPA · LMS scale</span></div>
+          <div class="indu"><h4>Government &amp;<br>Public Sector</h4><span class="ft">FedRAMP · gov-cloud</span></div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head"><h2>Service Tracks</h2><span class="more">Show all 6</span></div>
+        <div class="track-list">
+          <div class="track-list-head"><span>#</span><span>Track</span><span>Outcome</span><span>Engagement</span><span>Length</span></div>
+          <div class="track"><span class="num">01</span><div class="name"><div class="mini">AD</div><div class="lab"><b>AI Strategy &amp; Advisory</b><s>Opportunity mapping · ROAI roadmap · FAIO</s></div></div><span class="album-ref">Boardroom-ready plan</span><span class="badge">Pilot</span><span class="dur">4–8 wk</span></div>
+          <div class="track"><span class="num">02</span><div class="name"><div class="mini">EN</div><div class="lab"><b>AI Engineering &amp; Automation</b><s>Agents · RPA · cross-system AI integration</s></div></div><span class="album-ref">Shipped automation</span><span class="badge">Build</span><span class="dur">8–14 wk</span></div>
+          <div class="track"><span class="num">03</span><div class="name"><div class="mini">TR</div><div class="lab"><b>AI Training &amp; Enablement</b><s>Leadership · workshops · prompt engineering</s></div></div><span class="album-ref">Team readiness</span><span class="badge">Workshop</span><span class="dur">2–6 wk</span></div>
+          <div class="track"><span class="num">04</span><div class="name"><div class="mini">CD</div><div class="lab"><b>Custom AI Development</b><s>RAG · VPC deploy · multi-model orchestration</s></div></div><span class="album-ref">Production system</span><span class="badge">Build</span><span class="dur">12–24 wk</span></div>
+          <div class="track"><span class="num">05</span><div class="name"><div class="mini">AG</div><div class="lab"><b>AI Agents &amp; Workflow Automation</b><s>Ops · Finance · HR · Support · Revenue</s></div></div><span class="album-ref">Operating agents</span><span class="badge">Build</span><span class="dur">10–20 wk</span></div>
+          <div class="track"><span class="num">06</span><div class="name"><div class="mini">FS</div><div class="lab"><b>Full-Stack AI Implementation</b><s>End-to-end strategy + build + adoption</s></div></div><span class="album-ref">Total transformation</span><span class="badge">Enterprise</span><span class="dur">6+ mo</span></div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head"><h2>Questions we're asked all the time</h2><span class="more">Show all</span></div>
+        <div class="ep-list">
+          <div class="ep"><div class="play-mini">▶</div><div><b>What does an enterprise AI implementation consultancy do?</b><p>Helps large companies move from AI strategy to production — use-case selection, build, integration, governance, and adoption.</p></div><span class="len">02:14</span></div>
+          <div class="ep"><div class="play-mini">▶</div><div><b>Why do Fortune 1000 companies choose a premium partner?</b><p>For complex integrations, strict compliance requirements, global rollout support, and measurable ROI.</p></div><span class="len">01:48</span></div>
+          <div class="ep"><div class="play-mini">▶</div><div><b>How is Ajaia different from a traditional strategy firm?</b><p>We combine consulting with hands-on delivery — clients get a roadmap and production-ready implementation.</p></div><span class="len">02:02</span></div>
+          <div class="ep"><div class="play-mini">▶</div><div><b>Does Ajaia provide private AI deployment?</b><p>Yes. Private AI options for data privacy, IP protection, and enterprise security requirements.</p></div><span class="len">01:32</span></div>
+          <div class="ep"><div class="play-mini">▶</div><div><b>How long does enterprise AI implementation take?</b><p>Pilots in weeks, then phased rollout based on integration complexity and governance needs.</p></div><span class="len">01:56</span></div>
+        </div>
+      </section>
+
+      <section class="cta-card">
+        <h2>AI moves quickly — <em>and so should you.</em></h2>
+        <p>We'll help you turn uncertainty into an actionable plan built for measurable impact. Engagements start with a focused pilot, then scale.</p>
+        <div class="row"><button class="top-btn">Let's Connect</button><button class="top-btn ghost">Browse Services</button></div>
+      </section>
+
+      <section style="display:flex;gap:24px;flex-wrap:wrap;color:var(--mute);font-size:13px;padding:24px 0 40px;border-top:1px solid rgba(255,255,255,.08)">
+        <span>© 2026 Ajaia</span>
+        <span>contact@ajaia.ai</span>
+        <span>450 Park Avenue South, NY 10016</span>
+        <span style="margin-left:auto">Privacy · Careers · Terms · LinkedIn</span>
+      </section>
+    </div>
+  </main>
+</div>
+
+<div class="nowplaying">
+  <div class="np-left">
+    <div class="np-cover">AJ</div>
+    <div class="np-info"><b>Now Building: Multi-Model AI Platform</b><s>for a Fortune 500 financial services client</s></div>
+  </div>
+  <div class="np-controls">
+    <div class="np-buttons"><button>⤺</button><button>⏮</button><button class="pp">⏵</button><button>⏭</button><button>⤻</button></div>
+    <div class="np-progress"><span>14:23</span><div class="np-bar"></div><span>34:12</span></div>
+  </div>
+  <div class="np-right"><span class="live">Q3 engagements · accepting</span><span>contact@ajaia.ai</span></div>
+</div>
+
+</body>
+</html>

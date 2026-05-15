@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Ajaia — 5 Landing Page Directions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#001d6b; --bg-2:#000f3a; --surface:#0a2d8c; --surface-2:#001448;
+    --pale:#e1eeff; --accent:#97c2f8; --text:#ffffff; --mute:#a8bce0;
+    --border:#1a3a8c; --shadow-mid:rgba(0,0,0,.25) 3px 2px 7px 5px;
+    --shadow-high:rgba(0,0,0,.6) 0px 4px 20px 0px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--bg);color:var(--text);font-family:'Poppins',sans-serif;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1280px;margin:0 auto;padding:80px 40px}
+  header{display:flex;align-items:center;justify-content:space-between;margin-bottom:60px;flex-wrap:wrap;gap:20px}
+  .brand{display:flex;align-items:center;gap:14px}
+  .brand-dot{width:12px;height:12px;border-radius:50%;background:var(--accent);box-shadow:0 0 20px rgba(151,194,248,.6)}
+  .brand strong{font-family:'Montserrat',sans-serif;font-weight:600;letter-spacing:-.02em;font-size:20px}
+  .meta{font-family:'Poppins',sans-serif;font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:.14em}
+  h1{font-family:'Montserrat',sans-serif;font-size:clamp(40px,6vw,80px);font-weight:600;letter-spacing:-3.3px;line-height:1.05;max-width:16ch;margin-bottom:20px}
+  h1 em{font-style:normal;color:var(--accent)}
+  .lede{color:var(--mute);font-size:18px;max-width:62ch;line-height:1.55;margin-bottom:60px;font-weight:300}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(460px,1fr));gap:20px}
+  .card{position:relative;border-radius:20px;overflow:hidden;background:var(--surface-2);transition:all .3s ease;cursor:pointer;text-decoration:none;color:inherit;display:block;border:1px solid var(--border);box-shadow:var(--shadow-mid)}
+  .card:hover{transform:translateY(-6px);box-shadow:var(--shadow-high)}
+  .preview{aspect-ratio:16/10;display:flex;align-items:center;justify-content:center;font-size:14px;position:relative;overflow:hidden;background:var(--bg)}
+  .preview iframe{width:200%;height:200%;transform:scale(.5);transform-origin:0 0;border:0;pointer-events:none}
+  .card-body{padding:24px 28px 28px}
+  .tag{display:inline-block;font-family:'Poppins',sans-serif;font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:var(--accent);margin-bottom:8px;font-weight:500}
+  .card-title{font-family:'Montserrat',sans-serif;font-size:22px;font-weight:600;letter-spacing:-.66px;margin-bottom:8px}
+  .card-desc{font-size:14px;color:var(--mute);line-height:1.6;font-weight:300}
+  .ref{margin-top:16px;display:flex;flex-wrap:wrap;gap:6px}
+  .ref span{font-family:'Poppins',sans-serif;font-size:11px;padding:5px 10px;border-radius:13px;background:rgba(151,194,248,.1);color:var(--accent);border:1px solid rgba(151,194,248,.2);font-weight:500}
+  footer{margin-top:80px;padding-top:32px;border-top:1px solid var(--border);display:flex;justify-content:space-between;color:var(--mute);font-size:13px;flex-wrap:wrap;gap:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand"><span class="brand-dot"></span><strong>Ajaia</strong><span class="meta" style="margin-left:8px">design directions</span></div>
+    <span class="meta">v.01 · 2026</span>
+  </header>
+  <h1>Five takes on Ajaia. <em>Same brand, five voices.</em></h1>
+  <p class="lede">All five variations use the official Ajaia palette — deep navy `#001d6b`, sky-blue accent `#97c2f8`, pale-blue surface `#e1eeff` — paired with Montserrat headings and Poppins body. Only the composition and personality change.</p>
+
+  <div class="grid">
+    <a href="design-01-editorial.html" class="card">
+      <div class="preview"><iframe src="design-01-editorial.html" loading="lazy"></iframe></div>
+      <div class="card-body">
+        <span class="tag">01 · Editorial Swiss</span>
+        <div class="card-title">Quietly Confident</div>
+        <p class="card-desc">Strict 12-column grid, generous whitespace on navy, refined Montserrat hierarchy. Reads like an institution.</p>
+        <div class="ref"><span>Stripe</span><span>Linear</span><span>Vercel</span></div>
+      </div>
+    </a>
+
+    <a href="design-02-brutalist.html" class="card">
+      <div class="preview"><iframe src="design-02-brutalist.html" loading="lazy"></iframe></div>
+      <div class="card-body">
+        <span class="tag">02 · Bold Display</span>
+        <div class="card-title">Loud &amp; On-Brand</div>
+        <p class="card-desc">Oversized Montserrat hero, big blocks with 20px corners, sky-blue carrying the loudest accent.</p>
+        <div class="ref"><span>OpenAI</span><span>Cursor</span><span>v0</span></div>
+      </div>
+    </a>
+
+    <a href="design-03-magazine.html" class="card">
+      <div class="preview"><iframe src="design-03-magazine.html" loading="lazy"></iframe></div>
+      <div class="card-body">
+        <span class="tag">03 · Editorial Light</span>
+        <div class="card-title">Considered &amp; Calm</div>
+        <p class="card-desc">Pale-blue canvas, navy ink, magazine pacing with chapters and drop caps. The brand inverted, but unmistakable.</p>
+        <div class="ref"><span>Anthropic</span><span>Pitch</span><span>Read.cv</span></div>
+      </div>
+    </a>
+
+    <a href="design-04-terminal.html" class="card">
+      <div class="preview"><iframe src="design-04-terminal.html" loading="lazy"></iframe></div>
+      <div class="card-body">
+        <span class="tag">04 · Dev Console</span>
+        <div class="card-title">Built for Builders</div>
+        <p class="card-desc">Dot-grid navy, terminal preview, sky-blue highlights. Speaks to CTOs and platform teams first.</p>
+        <div class="ref"><span>Supabase</span><span>Resend</span><span>Replicate</span></div>
+      </div>
+    </a>
+
+    <a href="design-05-glass.html" class="card">
+      <div class="preview"><iframe src="design-05-glass.html" loading="lazy"></iframe></div>
+      <div class="card-body">
+        <span class="tag">05 · Aurora Glass</span>
+        <div class="card-title">Polished &amp; Premium</div>
+        <p class="card-desc">Deep navy with sky-blue auroras and frosted glass surfaces. The premium-tier expression of the brand.</p>
+        <div class="ref"><span>Apple</span><span>Mercury</span><span>Arc</span></div>
+      </div>
+    </a>
+  </div>
+
+  <footer>
+    <span>Brand-locked: #001d6b · #97c2f8 · #e1eeff · Montserrat 600 / Poppins · 20px grid · 13–20px radius</span>
+    <span>Content sourced verbatim from ajaia.ai</span>
+  </footer>
+</div>
+</body>
+</html>

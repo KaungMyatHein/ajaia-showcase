@@ -2,7 +2,7 @@
 
 Two design tracks, built in a single working day with Claude as the design partner.
 
-**Live site:** https://kaungmyat9702.github.io/ajaia-showcase/
+**Live site:** https://kaungmyathein.github.io/ajaia-showcase/
 
 ## What's inside
 
